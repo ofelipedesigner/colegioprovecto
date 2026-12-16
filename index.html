@@ -15,8 +15,8 @@
 <title>Colégio Provecto — Escola Presente</title>
 <script>
 /* Tela de carregamento: só aparece com JavaScript (sem JS, o conteúdo
-   abre direto) e sai sozinha — fica fixa por cerca de 4s e, no
-   máximo, sai em 5s, mesmo se algo externo demorar. Este script
+   abre direto) e sai sozinha — fica fixa por cerca de 3s e, no
+   máximo, sai em 4s, mesmo se algo externo demorar. Este script
    fica no <head> para a tela surgir antes da primeira pintura e para
    a saída não depender dos demais scripts. */
 (function(){
@@ -28,8 +28,8 @@
   root.classList.add("preloading");
   var reduced = !!(window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  var MIN = reduced ? 120 : 4000;  /* tempo mínimo fixo da tela */
-  var MAX = 5000;                  /* teto: nunca trava o visitante */
+  var MIN = reduced ? 120 : 3000;  /* tempo mínimo fixo da tela */
+  var MAX = 4000;                  /* teto: nunca trava o visitante */
   var start = Date.now(), done = false;
   function finish(){
     if (done) return;
@@ -92,7 +92,7 @@ header.site{position:relative;z-index:50}
    Escondida por padrão: só o script do <head> a exibe (classe
    .preloading no <html>), então sem JavaScript o site abre direto.
    O fundo é o mesmo navy do hero, para a saída revelar a página
-   sem salto de cor. A animação de reserva (5,1s) garante a saída
+   sem salto de cor. A animação de reserva (4,1s) garante a saída
    mesmo se algum timer falhar. */
 .preloader{display:none}
 html.preloading,html.preloading body{overflow:hidden}
@@ -100,7 +100,7 @@ html.preloading .preloader{display:flex;position:fixed;inset:0;z-index:200;
   align-items:center;justify-content:center;padding:24px;text-align:center;
   background:linear-gradient(160deg,var(--navy),var(--navy2) 72%);color:#fff;
   transition:opacity .45s ease,visibility .45s ease;
-  animation:preloaderFailsafe .45s ease 5.1s forwards}
+  animation:preloaderFailsafe .45s ease 4.1s forwards}
 @keyframes preloaderFailsafe{to{opacity:0;visibility:hidden}}
 .preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
 .preloader-inner{display:flex;flex-direction:column;align-items:center;gap:26px;
@@ -166,9 +166,15 @@ nav.main a:hover{background:rgba(255,255,255,.14);color:var(--yellow)}
   border-radius:999px;padding:13px 24px;border:2px solid var(--navy);cursor:pointer;text-align:center;
   transition:transform .18s,box-shadow .18s;line-height:1.15}
 .btn:hover{transform:translate(-2px,-2px)}
-.btn-blue{background:var(--brand);color:#fff;box-shadow:4px 4px 0 var(--navy);
+/* Botão azul: letra sempre branca (normal, hover e foco). O seletor
+   .btn.btn-blue vence regras de contexto como ".c-card a", que pintava
+   o texto de azul sobre o fundo azul nos cards de materiais. No hover/
+   foco o fundo escurece (#005f8a, contraste ~7:1 com branco) em vez de
+   clarear, para a letra branca continuar legível. */
+.btn.btn-blue{background:var(--brand);color:#fff;box-shadow:4px 4px 0 var(--navy);
   transition:transform .18s,box-shadow .18s,background-color .18s,color .18s}
-.btn-blue:hover{background:var(--logo-blue);color:var(--navy2);box-shadow:6px 6px 0 var(--navy)}
+.btn.btn-blue:hover,.btn.btn-blue:focus-visible{background:#005f8a;color:#fff;
+  box-shadow:6px 6px 0 var(--navy)}
 .btn-green{background:var(--green);color:var(--navy2);box-shadow:4px 4px 0 var(--navy)}
 .btn-green:hover{box-shadow:6px 6px 0 var(--navy)}
 .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.65);padding:11px 18px;font-size:.9rem}
@@ -439,8 +445,8 @@ details.acc .acc-body a{color:var(--blue);font-weight:800}
   box-shadow:5px 5px 0 rgba(0,58,93,.85)}
 .c-card h3{font-size:1.15rem;margin-bottom:8px;display:flex;align-items:center;gap:10px}
 .c-card p{margin:0;color:var(--muted);font-weight:700}
-.c-card a{color:var(--blue);font-weight:800;text-decoration:none;overflow-wrap:anywhere}
-.c-card a:hover{text-decoration:underline}
+.c-card a:not(.btn){color:var(--blue);font-weight:800;text-decoration:none;overflow-wrap:anywhere}
+.c-card a:not(.btn):hover{text-decoration:underline}
 .ped-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .ped-grid div{background:var(--paper);border:2px dashed var(--line);border-radius:14px;padding:12px 15px}
 .ped-grid small{display:block;color:var(--muted);font-weight:800;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em}
@@ -886,7 +892,7 @@ table.schedule tr.intervalo th,table.schedule tr.intervalo td{background:#fff7dd
 
 <!-- Tela de carregamento: logo oficial no centro sobre o navy do hero,
      com as barrinhas coloridas da identidade em onda. Fica fixa por
-     cerca de 4s e sai com fade (teto de 5s no script do <head>). -->
+     cerca de 3s e sai com fade (teto de 4s no script do <head>). -->
 <div class="preloader" id="preloader" role="status" aria-live="polite">
   <div class="preloader-inner">
     <img class="preloader-logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FtYWRhXzIiIGRhdGEtbmFtZT0iQ2FtYWRhIDIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDMyMjUuNTYgOTc0LjI5Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjYTZjZTM5OwogICAgICB9CgogICAgICAuY2xzLTIgewogICAgICAgIGZpbGw6ICNlZjRkNjM7CiAgICAgIH0KCiAgICAgIC5jbHMtMyB7CiAgICAgICAgZmlsbDogIzAwYjVlYzsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiAjZmJmYmZiOwogICAgICB9CiAgICA8L3N0eWxlPgogIDwvZGVmcz4KICA8ZyBpZD0iQ2FtYWRhXzEtMiIgZGF0YS1uYW1lPSJDYW1hZGEgMSI+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0zIiBkPSJNNTE0LjEyLDQ4Mi4yMWMzMy41Ni0xLjA3LDY0LjE1LTEwLjUyLDkxLjk3LTI4LjU5LDQ3LjktMzAuODEsNzguOTQtODEuMDYsODUuNTktMTM3LjcyLDIuODctMzQtMy4yLTY2LjQ3LTE3LjYzLTk3LjAyLTI4LjgxLTYyLjEyLTg2LjgyLTEwMi4yNy0xNTUuNjItMTA4LjUybC0yMDUuOTgtLjF2ODY0cy0xMDcuODQuMDMtMTA3Ljg0LjAzbC0uMDItOTc0LjE5LDMxMS4wMi4zN2M3NC41Mi4wOCwxNDIuNDYsMzMuMDIsMTk1Ljg0LDgzLjcyLDU3LjgzLDU3LjkzLDkxLjQ2LDEzNy4xNCw4OS45OCwyMTkuODYtMS41Myw4NS40My00MC45MSwxNjYuMTQtMTA1LjE2LDIyMS4zOS01MS41Nyw0Mi40NS0xMTQuOSw2Ny4yNi0xODIuMDYsNjYuOTlMNTE0LjEyLDQ4Mi4yMVoiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy0yIiBwb2ludHM9IjAgODYzLjk5IDUyLjQ1IDg2My41NSA1Mi40NyAxMTAuNDMgLjE0IDExMCAuMDQgLjAzIDE1OS4zNyAwIDE1OS4zNiA5NzQuMTQgLjE3IDk3NC4yNiAwIDg2My45OSIvPgogICAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iNTE4LjA0IDg2NC40NCA1MTguMTIgOTc0LjIxIDM1Ny41NSA5NzQuMDcgMzU3LjQ5IDE1NS4wNiA0NjQuODggMTU1LjMgNDY0LjgyIDg2NC4xNSA1MTguMDQgODY0LjQ0Ii8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTMyMjUuNTYsNjQ4LjljMCw4OC41NS03MS43OCwxNjAuMzMtMTYwLjMzLDE2MC4zM3MtMTYwLjMyLTcxLjc4LTE2MC4zMi0xNjAuMzMsNzEuNzgtMTYwLjMyLDE2MC4zMi0xNjAuMzJTMzIyNS41Niw1NjAuMzYsMzIyNS41Niw2NDguOVpNMzE1MS4xOSw2NDkuMzFjMC00Ny41Mi0zOC41Mi04Ni4wNS04Ni4wNC04Ni4wNXMtODYuMDUsMzguNTMtODYuMDUsODYuMDUsMzguNTIsODYuMDQsODYuMDUsODYuMDRTMzE1MS4xOSw2OTYuODMsMzE1MS4xOSw2NDkuMzFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTI1MDAuMjksNzM0LjAxYzM1Ljc4Ljc5LDYzLjY5LTIxLjAzLDgwLjk4LTUwLjU2bDYxLjkyLDQxLjUyYy00NC4zMSw3Ni4wNC0xNDIuMTMsMTA0LjQ2LTIxOS45Myw2MS42NC00My4yMS0yMy43OS03Mi40NS02Ni4zNC03OS44MS0xMTIuNDItOC40LTUyLjUzLDkuOTEtMTAzLjYyLDQ3LjQzLTEzOS4yMyw0Ny42NS00NS4yMywxMTcuMTYtNTguMiwxNzcuMTYtMzEuNjIsMzEuNjksMTQuMDQsNTYuNTEsMzguMzYsNzMuOTYsNjcuNjlsLTYxLDQwLjc4Yy0xOC40OS0zNS42My01Ny4zOC01NS4wNy05Ny4wMy00Ni4yNS0zNi44MSw4LjE5LTY1LjU2LDQwLjEyLTY3LjQxLDgwLjA3QzI0MTQuMzksNjkyLjU1LDI0NTIuMjYsNzMyLjk1LDI1MDAuMjksNzM0LjAxWiIvPgogICAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTQiIHBvaW50cz0iMjgxMi4yIDgwMC40OCAyNzM5LjIxIDgwMC42MiAyNzM5LjA4IDU2NC4zMiAyNjUzLjEzIDU2My43NCAyNjUzLjE4IDQ5NC4wNSAyOTAwLjkgNDk0LjA2IDI5MDAuNzkgNTYzLjg4IDI4MTIuMjUgNTY0LjA1IDI4MTIuMiA4MDAuNDgiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTc5MS4zLDY0OC4xNGMwLDg4LjY4LTcxLjg5LDE2MC41OC0xNjAuNTgsMTYwLjU4cy0xNjAuNTgtNzEuOS0xNjAuNTgtMTYwLjU4LDcxLjg5LTE2MC41OCwxNjAuNTgtMTYwLjU4UzE3OTEuMyw1NTkuNDUsMTc5MS4zLDY0OC4xNFpNMTcxNi45OSw2NDguNThjMC00Ny41My0zOC41Mi04Ni4wNS04Ni4wNS04Ni4wNXMtODYuMDYsMzguNTItODYuMDYsODYuMDUsMzguNTMsODYuMDYsODYuMDYsODYuMDZTMTcxNi45OSw2OTYuMTEsMTcxNi45OSw2NDguNThaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTE0MDQuOSw4MDEuMWMtOS4zOS4wNy0xNi41MS0xLjkxLTIyLjM3LTguNjVsLTc0LjM1LTk5LjI4LTMxLjUyLS4zNS0uMTYsMTA3LjcyLTczLjY1LjEyLS4wNS0zMDYuNzYsMTMxLjMxLjIxYzE2Ljk2LjAyLDMyLjQ0LDUuNDMsNDcuMTEsMTIuMjQsMzQuNDUsMTguNTUsNTQuMzEsNTMuNzMsNTEuNzksOTIuODgtMi4xMywzMy4yNS0yMC40Niw2Mi4yNS01MC42NCw3Ny41M2w5NS43NCwxMjMuNzlMMTQwNC45LDgwMS4xWk0xMzU4LjkzLDU5NS4zOWMxLjE4LTE3LjA0LTEwLjc2LTMxLjQ1LTI3LjEtMzEuNjdsLTU1LjI1LS43Mi0uMDQsNjMuMTIsNTMuNjItLjdDMTM0Ni4wMyw2MjUuMjEsMTM1OC4yNSw2MTIuMSwxMzU4LjkzLDU5NS4zOVoiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy00IiBwb2ludHM9IjIyOTMuMiA2NzUuMTQgMjE5MC45NCA2NzUuMTYgMjE5MS4wNCA3MzMuMDIgMjMyOS40MiA3MzMuMDcgMjMyOS42NSA4MDAuNTYgMjExOC44MiA4MDAuNTcgMjExOC43NyA0OTQuMTEgMjMyNS45OCA0OTQuMDMgMjMyNS45MyA1NjMuOTggMjE5MS4wNCA1NjQuMDIgMjE5MS4wMiA2MTAuMjcgMjI5My4wOCA2MTAuMyAyMjkzLjIgNjc1LjE0Ii8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTEwNzQuMzIsNjkzLjk4bC02MC4yOC43Ny0uMDgsMTA1Ljk1LTc0LjY0LS4wM3YtMzA2LjkzczEzNC40OS44OSwxMzQuNDkuODljMzguNTIuMjUsNzAuNDEsMjQuNjUsODUuNTMsNTguNzgsMTAuNzIsMjcuMTEsMTAuMiw1NS45Ny0xLjI0LDgyLjQyQzExNDEuNzUsNjY4LjY5LDExMTEuODcsNjkwLjg0LDEwNzQuMzIsNjkzLjk4Wk0xMDYzLjk1LDYyNS43MmMxOC43Ni0uMDksMzAuMzItMTYuNDcsMjkuNjUtMzMuMzctLjY2LTE2LjUzLTE0LjI2LTI5LjIzLTMxLjc2LTI5LjIxbC00Ny44NC4wNS0uMSw2Mi43N0wxMDYzLjk1LDYyNS43MloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQ5MS4xMiwzNjEuMjJjLTkuMDktMi42OC0xOC4zOS0uMjQtMjcuNDEtMS4xNWwtLjEtMjEuODgsNTMuODguMDQtLjkyLDQyLjA3Yy0xOC40MywyMS4zNi00OC43OCwyOS40OC03NS41NiwxOS4yMS0yMC45LTguMDEtMzQuODItMjYuNzctMzcuMDQtNDcuNDgtMi4zOC0yMi4yMSw3LjI1LTQzLjA5LDI1Ljk4LTU1LjYxLDI3LjIxLTE4LjE4LDY0LjI3LTEzLjIsODMuODMsMTMuOTNsLTIwLjQ1LDE1Ljg2Yy0xMy4wNi0xOC4wNy0zOC45NC0yMC43My01NC41OS00LjI4LTEyLjEsMTIuNzItMTIuMDgsMzMuNTYuMjYsNDYuMTMsMTMuNDEsMTMuNjYsMzQuOTEsMTMuNTgsNDkuMzgsMi4xM0MxNDkwLjM1LDM2OC42MywxNDkzLjU4LDM2My40OSwxNDkxLjEyLDM2MS4yMloiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTE3MC4xNiwzNDQuODFjMCwzMi44MS0yNi42LDU5LjQtNTkuNDEsNTkuNHMtNTkuNC0yNi41OS01OS40LTU5LjQsMjYuNTktNTkuNDEsNTkuNC01OS40MVMxMTcwLjE2LDMxMiwxMTcwLjE2LDM0NC44MVpNMTE0NC40MiwzNDQuODljMC0xOC42LTE1LjA3LTMzLjY4LTMzLjY3LTMzLjY4cy0zMy42OCwxNS4wOC0zMy42OCwzMy42OCwxNS4wOCwzMy42NywzMy42OCwzMy42N1MxMTQ0LjQyLDM2My40OSwxMTQ0LjQyLDM0NC44OVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTM2OC42NiwzNTMuMDhsLTM5Ljc0Ljc2LjA3LDIzLjcyLDUzLjA2LjIzLS4wNCwyNC4zOC03OS4wNy4wMy4wNC0xMTQuNzgsNzguNTEtLjEyLS4wNiwyNC4zNi01Mi4xMi4wM2MtLjk4LDYuMzEtMS4wMSwxMS44NC0uMDMsMTguMjVsMzkuMTUtLjExTDEzNjguNjYsMzUzLjA4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTQiIGQ9Ik05NDUuNjYsMzQ1Ljg4Yy4zMSwxNi40LDExLjk0LDI4LjA5LDI1Ljc0LDMxLjQ3LDE0Ljc2LDMuNjIsMjkuNzctMi43OCwzOC4yMy0xNy4xNGwyMS41OCwxMy44OGMtMTcuNiwzMC4wMi01NS4wNiwzOC40Ni04NC4yMywyMC40My0yNy41Mi0xNy4wMy0zNi4xMi01Mi4zOC0xOC45Ny03OS44NywxNC42MS0yMy40Miw0MS41NS0zMy43NCw2OC4xMi0yNi44MywxNC42MywzLjgsMjYuNjUsMTEuOSwzNC42LDI1LjY4bC0yMSwxNS4zOWMtNy45Ny0xNC4xMi0yMy40OC0yMC41My0zOC43NC0xNi40OEM5NTYuODMsMzE2LjE4LDk0NS4zMywzMjguNzQsOTQ1LjY2LDM0NS44OFoiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy00IiBwb2ludHM9IjEyNzYuMjUgMzc3LjM2IDEyNzYuNDkgNDAyLjEzIDEyMDEuMzIgNDAyLjIxIDEyMDEuNDUgMjg4LjA2IDEyMjcuNzEgMjg3LjQzIDEyMjcuNzMgMzc3LjM1IDEyNzYuMjUgMzc3LjM2Ii8+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtNCIgeD0iMTU1MS4wMiIgeT0iMjg3LjMzIiB3aWR0aD0iMjYuMSIgaGVpZ2h0PSIxMTQuOTQiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy00IiBwb2ludHM9IjEzNTMuMDYgMjc3LjA5IDEzMjUuOTUgMjc2Ljg4IDEzNDEuNDIgMjUxLjQxIDEzNzIuOTEgMjUxLjIgMTM1My4wNiAyNzcuMDkiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTcyNy4wNywzNDQuODFjMCwzMi44MS0yNi42LDU5LjQxLTU5LjQsNTkuNDFzLTU5LjQxLTI2LjYtNTkuNDEtNTkuNDEsMjYuNi01OS40MSw1OS40MS01OS40MVMxNzI3LjA3LDMxMiwxNzI3LjA3LDM0NC44MVpNMTcwMS4zMywzNDQuODVjMC0xOC42NS0xNS4xMi0zMy43Ny0zMy43Ny0zMy43N3MtMzMuNzcsMTUuMTItMzMuNzcsMzMuNzcsMTUuMTIsMzMuNzcsMzMuNzcsMzMuNzdTMTcwMS4zMywzNjMuNSwxNzAxLjMzLDM0NC44NVoiLz4KICAgICAgPHBvbHlnb24gY2xhc3M9ImNscy00IiBwb2ludHM9IjIwNzAuOTkgNDkzLjQxIDIwMTEuNjYgNDkzLjQxIDIwMDUuNjQgNDkzLjQxIDIwMDMuMjcgNDk4Ljk0IDIwMDMuMDQgNDk5LjQ3IDE5NTAuMzkgNjEzLjU1IDE5MzguOTggNjM4LjI3IDE5MjUuMDcgNjA4LjEzIDE4NzQuODMgNDk5LjMgMTg3NC44MSA0OTkuMjYgMTg3NC43OSA0OTkuMjIgMTg3NC41MiA0OTguNjMgMTg3Mi4wNSA0OTMuNDEgMTg2Ni4yNyA0OTMuNDEgMTgwNy43MSA0OTMuNDEgMTc5My40NyA0OTMuNDEgMTc5OS40MiA1MDYuMzUgMTgwMS43NyA1MTEuNDQgMTgwMS44MyA1MTEuNTcgMTgwMS44NiA1MTEuNjQgMTkwMS40MiA3MjcuMzIgMTkzMC44MiA3OTEuMDMgMTkzOS4wMiA4MDguNzggMTk0Ny4zNSA3OTEuMDkgMTk3MC4xOSA3NDIuNjQgMTk3MC4yMSA3NDIuNjEgMTk3MC4yMiA3NDIuNTggMTk3Ni45MSA3MjguMTMgMjA1Ny4zMyA1NTMuODkgMjA3OS4yNyA1MDYuMzYgMjA4NS4yNSA0OTMuNDEgMjA3MC45OSA0OTMuNDEiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==" alt=""
